@@ -1,0 +1,4 @@
+{
+  "comment": "Experiment 1 mix (50% web, 25% math, 25% code) with more FineMath/CodeParrot files, for the 60% and 80% pretraining runs.",
+  "sources": {"fineweb": 0.5, "finemath_8": 0.25, "codeparrot_10": 0.25}
+}
