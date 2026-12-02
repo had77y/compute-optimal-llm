@@ -1,0 +1,11 @@
+{
+  "comment": "Démo pédagogique : fineweb filtré par confident_english (my_filters.py)",
+  "pretrain": {
+    "web_en": {
+      "registry": "fineweb",
+      "num_shards": 1,
+      "max_docs": 2000,
+      "filter": "my_filters:confident_english"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "comment": "Same ratios as exp1_mix50-25-25_moredata (50% web / 25% math / 25% code), but built from the filtered sources.",
+  "sources": {"fineweb_filtered": 0.5, "finemath_filtered": 0.25, "codeparrot_filtered": 0.25}
+}

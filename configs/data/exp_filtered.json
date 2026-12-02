@@ -1,0 +1,14 @@
+{
+  "comment": "Same 50/25/25 mixture and shard counts as Botond's exp1_mix50-25-25_moredata, but pretraining sources are built with quality filters from my_filters.py. Build with: python -m scripts.prepare_data --config configs/data/exp_filtered.json",
+  "pretrain": {
+    "fineweb_filtered": {"registry": "fineweb", "num_shards": 4, "filter": "my_filters:fineweb_quality"},
+    "finemath_filtered": {"registry": "finemath", "num_shards": 8, "filter": "my_filters:finemath_reasonable_length"},
+    "codeparrot_filtered": {"registry": "codeparrot", "num_shards": 10, "filter": "my_filters:codeparrot_comment_ratio"}
+  },
+  "sft": {
+    "gsm8k": {"registry": "gsm8k"},
+    "mbpp": {"registry": "mbpp"},
+    "tinygsm": {"registry": "tinygsm", "max_docs": 21000},
+    "smoltalk": {"registry": "smoltalk", "max_docs": 46000}
+  }
+}
