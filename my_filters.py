@@ -1,12 +1,3 @@
-"""
-Vos filtres de sélection de données.
-Chaque fonction a la signature (document, record) -> bool :
-  - document : le texte du document (ou la conversation, pour du SFT)
-  - record   : la ligne brute d'origine du dataset (champs listés par `prepare_data --list`)
-  - retour   : True = garder le document, False = le jeter. Ne peut PAS modifier le texte.
-"""
-
-
 def confident_english(document, record):
     """Garde les pages FineWeb que le classifieur de langue juge être de l'anglais avec confiance."""
     return record["language_score"] > 0.9
@@ -60,7 +51,7 @@ def codeparrot_comment_ratio(document, record):
         return False
     comment_lines = sum(1 for l in lines if l.strip().startswith("#"))
     ratio = comment_lines / len(lines)
-    return 0.01 <= ratio <= 0.8
+    return ratio <= 0.8
 
 
 def finemath_reasonable_length(document, record):

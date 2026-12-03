@@ -25,6 +25,10 @@ if [ "$NPROC" -gt 1 ]; then LAUNCH="torchrun --standalone --nproc_per_node=$NPRO
 if [ -z "$SKIP_PRETRAIN" ]; then
 # -----------------------------------------------------------------------------
 # Data, built with the standard pipeline, filtered sources (see configs/data/exp_filtered.json)
+# --force rebuilds codeparrot_filtered even though the config didn't change: only the filter's
+# code did (codeparrot_comment_ratio dropped its lower bound), so the fingerprint cache would
+# otherwise skip the rebuild and silently reuse the old (badly-filtered) data.
+python -m scripts.prepare_data --config configs/data/exp_filtered.json --only codeparrot_filtered --force
 python -m scripts.prepare_data --config configs/data/exp_filtered.json
 
 # Tokenizer: the fixed one, already built, shared with every other run
