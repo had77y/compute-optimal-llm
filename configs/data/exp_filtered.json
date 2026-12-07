@@ -1,5 +1,5 @@
 {
-  "comment": "Same 50/25/25 mixture and shard counts as Botond's exp1_mix50-25-25_moredata, but pretraining sources are built with quality filters from my_filters.py. Build with: python -m scripts.prepare_data --config configs/data/exp_filtered.json",
+  "comment": "Same 50/25/25 mixture and shard counts as Botond's exp1_mix50-25-25_moredata, but pretraining sources are built with quality filters from my_filters.py. Build with: python -m scripts.prepare_data --config configs/data/exp_filtered.json. tinygsm max_docs raised to 100K (from 21K) to reproduce Botond's winning SFT mixture (gsm8k:4,mbpp:8,tinygsm:1,smoltalk:0.1, his report section 3) on our filtered pretrain.",
   "pretrain": {
     "fineweb_filtered": {"registry": "fineweb", "num_shards": 4, "filter": "my_filters:fineweb_quality"},
     "finemath_filtered": {"registry": "finemath", "num_shards": 8, "filter": "my_filters:finemath_reasonable_length"},
@@ -8,7 +8,7 @@
   "sft": {
     "gsm8k": {"registry": "gsm8k"},
     "mbpp": {"registry": "mbpp"},
-    "tinygsm": {"registry": "tinygsm", "max_docs": 21000},
+    "tinygsm": {"registry": "tinygsm", "max_docs": 100000},
     "smoltalk": {"registry": "smoltalk", "max_docs": 46000}
   }
 }
