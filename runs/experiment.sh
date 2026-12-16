@@ -106,5 +106,6 @@ launch scripts.evaluate \
 # 7. Package the selected model for submission.
 python -m scripts.make_submission \
     --model "rl:${TAG}_rl:${RL_STEP}" \
+    --data-card configs/data/final_data_card.json \
     --runner runs/experiment.sh \
     --out "$SUBMISSION_DIR"
