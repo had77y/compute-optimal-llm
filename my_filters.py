@@ -1,27 +1,35 @@
+import re
+import ast
+from collections import Counter
+
+
 def confident_english(document, record):
-    """Garde les pages FineWeb que le classifieur de langue juge être de l'anglais avec confiance."""
+    """Keep FineWeb pages that the language classifier confidently labels as English."""
     return record["language_score"] > 0.9
 
 
 def min_length(document, record):
-    """Garde les documents d'au moins 200 tokens (évite les pages quasi vides ou cassées)."""
+    """Keep documents with at least 200 tokens (drops near-empty or broken pages)."""
     return record.get("token_count", 0) >= 200
 
 
 # -----------------------------------------------------------------------------
-# Filtres "qualité" pour l'expérience de data filtering (fineweb / codeparrot / finemath)
-
-from collections import Counter
-
+# "Quality" filters. These target what our 3 sources are actually missing.
+# We do NOT re-apply the generic Gopher/C4 rules that FineWeb already applies
+# upstream, nor the quality bucket already applied by FineMath-4+, nor the rules
+# (line length, alphanumeric ratio, exact dedup) already applied by
+# codeparrot-clean.
+# Used by configs/data/exp_filtered.json.
 
 def _is_repetitive(document, line_dup_threshold=0.3, top_ngram_threshold=0.3, n=4):
-    """Heuristique style Gopher/FineWeb : trop de lignes dupliquées (menus, boilerplate répété),
-    ou un même n-gram de mots qui domine le texte (spam / texte généré en boucle)."""
+    """Gopher/FineWeb-style heuristic: too many duplicated lines (menus, repeated boilerplate),
+    or a single word n-gram that dominates the text (spam / text generated in a loop)."""
     lines = [l.strip() for l in document.splitlines() if l.strip()]
     if lines:
         dup_lines = len(lines) - len(set(lines))
         if dup_lines / len(lines) > line_dup_threshold:
             return True
+    # 4-grams of words: cheap, and enough to catch the "same sentence 50 times" pages
     words = document.split()
     if len(words) >= n:
         ngrams = [" ".join(words[i:i + n]) for i in range(len(words) - n + 1)]
@@ -32,30 +40,76 @@ def _is_repetitive(document, line_dup_threshold=0.3, top_ngram_threshold=0.3, n=
 
 
 def fineweb_quality(document, record):
-    """FineWeb : anglais avec confiance raisonnable, taille ni trop courte ni démesurée, pas répétitif."""
-    if record.get("language_score", 0) < 0.7:
+    """FineWeb (sample-10BT) has ALREADY gone through FineWeb's Gopher+C4+MinHash pipeline before
+    release: re-applying the same generic rules removes almost nothing and just shrinks the volume.
+    So we stay deliberately light here: a fairly permissive language threshold (0.65, since FineWeb
+    already did most of the sorting), and we only drop the repetition/boilerplate cases that their MinHash (dedup across dumps, not perfect
+    within a dump) can still let through."""
+    if record.get("language_score", 0) < 0.65:
         return False
+    # very short pages are mostly nav/cookie junk; >100k tokens is usually a dump of something
     token_count = record.get("token_count", 0)
-    if token_count < 50 or token_count > 100_000:
+    if token_count < 100 or token_count > 100_000:
         return False
     if _is_repetitive(document):
         return False
     return True
 
 
-def codeparrot_comment_ratio(document, record):
-    """CodeParrot : garde les fichiers Python avec une proportion de commentaires raisonnable
-    (ni du code brut sans aucune explication, ni des fichiers qui ne sont presque que des commentaires)."""
-    lines = document.splitlines()
-    if not lines:
-        return False
-    comment_lines = sum(1 for l in lines if l.strip().startswith("#"))
-    ratio = comment_lines / len(lines)
-    return ratio <= 0.8
+_MATH_DIGIT_RE = re.compile(r"[0-9]")
+_MATH_OP_RE = re.compile(r"[=+\-*/^]|\\frac|\\sum|\\int")
 
 
 def finemath_reasonable_length(document, record):
-    """FineMath : pas de métadonnées de qualité disponibles (que `text`), donc on filtre juste
-    les textes trop courts (pages cassées/vides) ou démesurément longs (probable bruit)."""
+    """FineMath-4+ is ALREADY the top of FineMath's educational-quality classifier (scores 0 to 5,
+    we have the 4+ bucket). The catalog gives no extra metadata (`text` only), so there is no point
+    re-scoring an abstract "quality". The useful complementary angle: check that it really is WORKED
+    mathematical content (digits and at least one operator/equation sign), not just a page that
+    mentions maths without concrete content (nav page, table of contents, course list) that still
+    passed the 4+ classifier."""
     length = len(document)
-    return 200 <= length <= 200_000
+    if length < 200 or length > 200_000:
+        return False
+    if _is_repetitive(document):
+        return False
+    # at least ~1 digit per 100 chars, otherwise it's prose *about* maths, not maths
+    digit_density = len(_MATH_DIGIT_RE.findall(document)) / max(length, 1)
+    if digit_density < 0.01:
+        return False
+    if not _MATH_OP_RE.search(document):
+        return False
+    return True
+
+
+_AUTOGEN_MARKERS = ("do not edit", "autogenerated", "auto-generated", "generated by")
+
+
+def codeparrot_comment_ratio(document, record):
+    """codeparrot-clean ALREADY does: exact dedup, line length (mean<100, max<1000), alphanumeric
+    ratio>0.25, removal of auto-generated files by keywords. What it does NOT check: that the file is
+    SYNTACTICALLY VALID Python, or that it contains a real function/class (as opposed to a data/config
+    file with no logic). Since our weak spots (python_math, mbpp_easy) are precisely about generating
+    a correct Python function, this is the most directly useful filter we could add here."""
+    # despite the name, the AST check below is what does most of the work
+    lowered = document.lower()
+    if any(marker in lowered for marker in _AUTOGEN_MARKERS):
+        return False
+    # codeparrot still has some py2 files, those fail to parse and get dropped here, which is fine
+    try:
+        tree = ast.parse(document)
+    except (SyntaxError, ValueError, RecursionError):
+        return False
+    has_def_or_class = any(
+        isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+        for node in ast.walk(tree)
+    )
+    if not has_def_or_class:
+        return False
+    lines = document.splitlines()
+    if not lines:
+        return False
+    # only an upper bound: files that are basically all comments (license headers, docs dumps)
+    comment_lines = sum(1 for l in lines if l.strip().startswith("#"))
+    if comment_lines / len(lines) > 0.8:
+        return False
+    return True
