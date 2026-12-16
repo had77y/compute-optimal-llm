@@ -1,0 +1,12 @@
+{
+  "pretrain": {
+    "finemath_8": {
+      "registry": "finemath",
+      "num_shards": 8
+    },
+    "codeparrot_10": {
+      "registry": "codeparrot",
+      "num_shards": 10
+    }
+  }
+}

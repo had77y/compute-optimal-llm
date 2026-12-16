@@ -1,0 +1,20 @@
+{
+    "pretrain": {
+        "fineweb_high95_8": {
+            "registry": "fineweb",
+            "num_shards": 8,
+            "filter": "fineweb_filters:high_language_score"
+        },
+        "finemath_24": {
+            "registry": "finemath",
+            "num_shards": 24
+        }
+    },
+    "sft": {
+        "tinygsm_grounded_100k": {
+            "registry": "tinygsm",
+            "max_docs": 100000,
+            "filter": "expanded_filters:tinygsm_quality"
+        }
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "pretrain": {
+    "codeparrot_quality": {
+      "registry": "codeparrot",
+      "num_shards": 10,
+      "filter": "pretrain_filters:quality_code"
+    }
+  }
+}

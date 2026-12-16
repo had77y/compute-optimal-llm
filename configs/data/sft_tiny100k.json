@@ -1,0 +1,14 @@
+{
+    "sft": {
+        "gsm8k": {"registry": "gsm8k"},
+        "mbpp": {"registry": "mbpp"},
+        "tinygsm_100k": {
+            "registry": "tinygsm",
+            "max_docs": 100000
+        },
+        "smoltalk": {
+            "registry": "smoltalk",
+            "max_docs": 46000
+        }
+    }
+}

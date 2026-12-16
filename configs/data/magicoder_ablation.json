@@ -1,0 +1,11 @@
+{
+  "sft": {
+    "magicoder_raw": {
+      "registry": "magicoder"
+    },
+    "magicoder_filtered": {
+      "registry": "magicoder",
+      "filter": "magicoder_filters:quality_python"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "comment": "Experiment 1: math and code focused pretraining",
+  "sources": {
+    "fineweb": 0.3,
+    "finemath": 0.4,
+    "codeparrot": 0.3
+  }
+}
