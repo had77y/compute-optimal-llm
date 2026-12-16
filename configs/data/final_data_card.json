@@ -46,7 +46,7 @@
       "train_docs": 7098,
       "contaminated_removed": 2,
       "data_flops": 0.0,
-      "how_used": "Mathematics problems for the official RL pipeline."
+      "how_used": "SFT: mathematical reasoning demonstrations, repeated four times. RL: mathematical problems in the fixed math training pipeline."
     },
     {
       "name": "mbpp",
@@ -57,7 +57,7 @@
       "train_docs": 420,
       "contaminated_removed": 32,
       "data_flops": 0.0,
-      "how_used": "Programming problems for the code component of RL."
+      "how_used": "SFT: Python programming demonstrations, repeated eight times. RL: programming problems in the fixed code training pipeline."
     },
     {
       "name": "tinygsm",
@@ -80,7 +80,7 @@
       "train_docs": 7100,
       "contaminated_removed": 0,
       "data_flops": 0.0,
-      "how_used": "Mathematical reasoning demonstrations, repeated four times."
+      "how_used": "SFT: mathematical reasoning demonstrations, repeated four times. RL: mathematical problems in the fixed math training pipeline."
     },
     {
       "name": "mbpp",
@@ -91,7 +91,7 @@
       "train_docs": 446,
       "contaminated_removed": 5,
       "data_flops": 0.0,
-      "how_used": "Python programming demonstrations, repeated eight times."
+      "how_used": "SFT: Python programming demonstrations, repeated eight times. RL: programming problems in the fixed code training pipeline."
     },
     {
       "name": "smoltalk",
