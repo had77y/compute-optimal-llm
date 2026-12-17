@@ -15,6 +15,8 @@ Our project extends the course's NanoChat pipeline through data selection, mixtu
 
 In `my_filters.py`, the web/math repetition rule rejects documents with over 30% duplicate nonempty lines or a dominant word 4-gram. The filters select existing examples without modifying or executing their code. The official deduplication and decontamination pipeline remains enabled. The rules are heuristics, not guarantees of correctness. The random controls help distinguish quality selection from reduced data coverage.
 
+**Final model:** the packaged submission (checkpoint, compute ledger, tokenizer, data card and runner) is available on [Google Drive](https://drive.google.com/drive/folders/1NfZu88qJrZ1oUBCBW0sPPf-LppTThiqr?usp=sharing).
+
 ## Dataset configurations and preparation
 
 | Files | Report |
@@ -61,7 +63,7 @@ The runner prepares catalog data, trains the fixed tokenizer, pretrains the mode
 
 **Selected checkpoint:** `rl:d12_P0_full_repro_rl:300` — validation score **39.75**, using **98.74%** of the 3 × 10¹⁸ FLOP training budget. No additional quality filters were applied to this model. The expanded filtered alternative scored 38.45.
 
-To evaluate the packaged model:
+To evaluate the packaged model without retraining, download the [submission folder](https://drive.google.com/drive/folders/1NfZu88qJrZ1oUBCBW0sPPf-LppTThiqr?usp=sharing) into `submission/` at the repository root, then run:
 
 ```bash
 source .venv/bin/activate
