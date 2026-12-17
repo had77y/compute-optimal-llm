@@ -1,0 +1,14 @@
+{
+  "pretrain": {
+    "fineweb_high95": {
+      "registry": "fineweb",
+      "num_shards": 4,
+      "filter": "fineweb_filters:high_language_score"
+    },
+    "fineweb_random52": {
+      "registry": "fineweb",
+      "num_shards": 4,
+      "filter": "fineweb_filters:random_fineweb"
+    }
+  }
+}

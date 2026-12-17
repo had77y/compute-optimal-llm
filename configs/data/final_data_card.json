@@ -1,0 +1,123 @@
+{
+  "team": "ItworksOnMyLaptop",
+  "sources": [
+    {
+      "name": "codeparrot_10",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "codeparrot",
+        "num_shards": 10
+      },
+      "train_docs": 470278,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "25% of pretraining tokens, using ten shards of CodeParrot."
+    },
+    {
+      "name": "finemath_8",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "finemath",
+        "num_shards": 8
+      },
+      "train_docs": 835433,
+      "contaminated_removed": 7,
+      "data_flops": 0.0,
+      "how_used": "50% of pretraining tokens, using eight shards of FineMath."
+    },
+    {
+      "name": "fineweb",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "fineweb",
+        "num_shards": 4
+      },
+      "train_docs": 4182360,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "25% of pretraining tokens. Also used for the fixed course tokenizer."
+    },
+    {
+      "name": "gsm8k",
+      "kind": "rl",
+      "spec": {
+        "registry": "gsm8k"
+      },
+      "train_docs": 7098,
+      "contaminated_removed": 2,
+      "data_flops": 0.0,
+      "how_used": "SFT: mathematical reasoning demonstrations, repeated four times. RL: mathematical problems in the fixed math training pipeline."
+    },
+    {
+      "name": "mbpp",
+      "kind": "rl",
+      "spec": {
+        "registry": "mbpp"
+      },
+      "train_docs": 420,
+      "contaminated_removed": 32,
+      "data_flops": 0.0,
+      "how_used": "SFT: Python programming demonstrations, repeated eight times. RL: programming problems in the fixed code training pipeline."
+    },
+    {
+      "name": "tinygsm",
+      "kind": "rl",
+      "spec": {
+        "registry": "tinygsm",
+        "max_docs": 50000
+      },
+      "train_docs": 50000,
+      "contaminated_removed": 55,
+      "data_flops": 0.0,
+      "how_used": "Python-based mathematical problems for the code component of RL."
+    },
+    {
+      "name": "gsm8k",
+      "kind": "sft",
+      "spec": {
+        "registry": "gsm8k"
+      },
+      "train_docs": 7100,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "SFT: mathematical reasoning demonstrations, repeated four times. RL: mathematical problems in the fixed math training pipeline."
+    },
+    {
+      "name": "mbpp",
+      "kind": "sft",
+      "spec": {
+        "registry": "mbpp"
+      },
+      "train_docs": 446,
+      "contaminated_removed": 5,
+      "data_flops": 0.0,
+      "how_used": "SFT: Python programming demonstrations, repeated eight times. RL: programming problems in the fixed code training pipeline."
+    },
+    {
+      "name": "smoltalk",
+      "kind": "sft",
+      "spec": {
+        "registry": "smoltalk",
+        "max_docs": 46000
+      },
+      "train_docs": 46000,
+      "contaminated_removed": 5,
+      "data_flops": 0.0,
+      "how_used": "General instruction-following demonstrations, using 10% of the prepared source."
+    },
+    {
+      "name": "tinygsm_100k",
+      "kind": "sft",
+      "spec": {
+        "registry": "tinygsm",
+        "max_docs": 100000
+      },
+      "train_docs": 100000,
+      "contaminated_removed": 1,
+      "data_flops": 0.0,
+      "how_used": "100,000 mathematical problems with Python solutions, one repetition."
+    }
+  ],
+  "notes": "The submitted model is a 12-layer Transformer trained from random initialization for 7200 pretraining steps and 65 SFT steps. All sources use the official data preparation pipeline, including its deduplication and decontamination procedures. No additional quality filters were applied to this configuration. The pretraining token mixture is 25% FineWeb, 50% FineMath and 25% CodeParrot. The SFT mixture is gsm8k:4, mbpp:8, tinygsm_100k:1, smoltalk:0.1. RL uses the fixed pipeline with target budgets of 10M math and 10M code tokens. Checkpoint 300 was selected using validation accuracy. No additional model-based data selection was performed.",
+  "data_flops": 0.0
+}

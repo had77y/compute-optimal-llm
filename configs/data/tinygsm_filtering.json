@@ -1,0 +1,12 @@
+{
+  "sft": {
+    "tinygsm_grounded": {
+      "registry": "tinygsm",
+      "filter": "tinygsm_filters:keep_quality"
+    },
+    "tinygsm_random_matched": {
+      "registry": "tinygsm",
+      "filter": "tinygsm_filters:keep_random"
+    }
+  }
+}
