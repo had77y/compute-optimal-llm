@@ -10,4 +10,4 @@
 cd ~/compute-optimal-llm
 source .venv/bin/activate
 export NANOCHAT_BASE_DIR=/scratch/$USER/nanochat
-TAG=d16_filtered bash runs/exp_filtered_d16_80pct.sh
+TAG=d16_filtered bash runs/ablations/exp_filtered_d16_80pct.sh

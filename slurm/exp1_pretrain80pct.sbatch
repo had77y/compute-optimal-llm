@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=exp_filtered_d16_defw
+#SBATCH --job-name=exp1_pretrain80pct
 #SBATCH --partition=mig24gb
 #SBATCH --qos=academic
 #SBATCH --gpus=1
@@ -10,4 +10,4 @@
 cd ~/compute-optimal-llm
 source .venv/bin/activate
 export NANOCHAT_BASE_DIR=/scratch/$USER/nanochat
-TAG=d16_filtered_defaultwidth bash runs/exp_filtered_d16_defaultwidth.sh
+TAG=d12_exp1_pretrain80pct bash runs/ablations/exp1_mix50-25-25_pretrain80pct.sh

@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=d20_depth_test
+#SBATCH --job-name=d24_depth_test
 #SBATCH --partition=mig24gb
 #SBATCH --qos=academic
 #SBATCH --gpus=1
@@ -10,4 +10,4 @@
 cd ~/compute-optimal-llm
 source .venv/bin/activate
 export NANOCHAT_BASE_DIR=/scratch/$USER/nanochat
-TAG=d20_depth_test bash runs/d20_depth_test.sh
+TAG=d24_depth_test bash runs/ablations/d24_depth_test.sh
